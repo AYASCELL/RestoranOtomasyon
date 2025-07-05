@@ -1,0 +1,974 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DbRestorant25BModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TBLADISYON">
+          <Key>
+            <PropertyRef Name="ADISYONID" />
+          </Key>
+          <Property Name="ADISYONID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SERVISTURNO" Type="int" />
+          <Property Name="PERSONELID" Type="int" />
+          <Property Name="MASAID" Type="int" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLHESAPODEME">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADISYONID" Type="int" />
+          <Property Name="ODEMETURID" Type="int" />
+          <Property Name="ARATOPLAM" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="KDVTUTAR" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="INDIRIM" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="TOPLAMTUTAR" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="MUSTERIID" Type="int" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLKATEGORI">
+          <Key>
+            <PropertyRef Name="KATEGORIID" />
+          </Key>
+          <Property Name="KATEGORIID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KATEGORIADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="100" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLMASA">
+          <Key>
+            <PropertyRef Name="MASAID" />
+          </Key>
+          <Property Name="MASAID" Type="int" Nullable="false" />
+          <Property Name="KAPASITE" Type="smallint" />
+          <Property Name="SERVISTURU" Type="int" />
+          <Property Name="DURUM" Type="char" MaxLength="1" />
+          <Property Name="ONAY" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLMUSTERI">
+          <Key>
+            <PropertyRef Name="MUSTERIID" />
+          </Key>
+          <Property Name="MUSTERIID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="50" />
+          <Property Name="TEL" Type="nvarchar" MaxLength="20" />
+          <Property Name="SIPARISSAYISI" Type="smallint" />
+          <Property Name="ADRES" Type="nvarchar" MaxLength="100" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLODEMETURU">
+          <Key>
+            <PropertyRef Name="ODEMEID" />
+          </Key>
+          <Property Name="ODEMEID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ODEMETURU" Type="nvarchar" MaxLength="50" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="50" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLPERSONEL">
+          <Key>
+            <PropertyRef Name="PERSONELID" />
+          </Key>
+          <Property Name="PERSONELID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="50" />
+          <Property Name="GOREV" Type="nvarchar" MaxLength="50" />
+          <Property Name="PAROLA" Type="nvarchar" MaxLength="20" />
+          <Property Name="KULLANICIADI" Type="nvarchar" MaxLength="20" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLPERSONELHAREKETLERI">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PERSONEL" Type="int" />
+          <Property Name="ISLEM" Type="nvarchar" MaxLength="50" />
+          <Property Name="TARIH" Type="smalldatetime" />
+        </EntityType>
+        <EntityType Name="TBLREZERVASYON">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MUSTERIID" Type="int" />
+          <Property Name="MASAID" Type="int" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="KISISAYISI" Type="smallint" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="200" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLSATIS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADISYON" Type="int" />
+          <Property Name="URUNID" Type="int" />
+          <Property Name="MASAID" Type="int" />
+          <Property Name="ADET" Type="int" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLSERVISTURU">
+          <Key>
+            <PropertyRef Name="SERVISID" />
+          </Key>
+          <Property Name="SERVISID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SERVISTURU" Type="nvarchar" MaxLength="50" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="50" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLURUN">
+          <Key>
+            <PropertyRef Name="URUNID" />
+          </Key>
+          <Property Name="URUNID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KATEGORIID" Type="int" />
+          <Property Name="URUNAD" Type="nvarchar" MaxLength="100" />
+          <Property Name="FIYAT" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="100" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <Association Name="FK_TBLADISYON_TBLMASA">
+          <End Role="TBLMASA" Type="Self.TBLMASA" Multiplicity="0..1" />
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMASA">
+              <PropertyRef Name="MASAID" />
+            </Principal>
+            <Dependent Role="TBLADISYON">
+              <PropertyRef Name="MASAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLADISYON_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERSONELID" />
+            </Principal>
+            <Dependent Role="TBLADISYON">
+              <PropertyRef Name="PERSONELID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLADISYON_TBLSERVISTURU">
+          <End Role="TBLSERVISTURU" Type="Self.TBLSERVISTURU" Multiplicity="0..1" />
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLSERVISTURU">
+              <PropertyRef Name="SERVISID" />
+            </Principal>
+            <Dependent Role="TBLADISYON">
+              <PropertyRef Name="SERVISTURNO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLHESAPODEME_TBLADISYON">
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="0..1" />
+          <End Role="TBLHESAPODEME" Type="Self.TBLHESAPODEME" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLADISYON">
+              <PropertyRef Name="ADISYONID" />
+            </Principal>
+            <Dependent Role="TBLHESAPODEME">
+              <PropertyRef Name="ADISYONID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLHESAPODEME_TBLMUSTERI">
+          <End Role="TBLMUSTERI" Type="Self.TBLMUSTERI" Multiplicity="0..1" />
+          <End Role="TBLHESAPODEME" Type="Self.TBLHESAPODEME" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMUSTERI">
+              <PropertyRef Name="MUSTERIID" />
+            </Principal>
+            <Dependent Role="TBLHESAPODEME">
+              <PropertyRef Name="MUSTERIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLHESAPODEME_TBLODEMETURU">
+          <End Role="TBLODEMETURU" Type="Self.TBLODEMETURU" Multiplicity="0..1" />
+          <End Role="TBLHESAPODEME" Type="Self.TBLHESAPODEME" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLODEMETURU">
+              <PropertyRef Name="ODEMEID" />
+            </Principal>
+            <Dependent Role="TBLHESAPODEME">
+              <PropertyRef Name="ODEMETURID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLMASA_TBLSERVISTURU">
+          <End Role="TBLSERVISTURU" Type="Self.TBLSERVISTURU" Multiplicity="0..1" />
+          <End Role="TBLMASA" Type="Self.TBLMASA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLSERVISTURU">
+              <PropertyRef Name="SERVISID" />
+            </Principal>
+            <Dependent Role="TBLMASA">
+              <PropertyRef Name="SERVISTURU" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLPERSONELHAREKETLERI_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLPERSONELHAREKETLERI" Type="Self.TBLPERSONELHAREKETLERI" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERSONELID" />
+            </Principal>
+            <Dependent Role="TBLPERSONELHAREKETLERI">
+              <PropertyRef Name="PERSONEL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLREZERVASYON_TBLMASA">
+          <End Role="TBLMASA" Type="Self.TBLMASA" Multiplicity="0..1" />
+          <End Role="TBLREZERVASYON" Type="Self.TBLREZERVASYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMASA">
+              <PropertyRef Name="MASAID" />
+            </Principal>
+            <Dependent Role="TBLREZERVASYON">
+              <PropertyRef Name="MASAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLREZERVASYON_TBLMUSTERI">
+          <End Role="TBLMUSTERI" Type="Self.TBLMUSTERI" Multiplicity="0..1" />
+          <End Role="TBLREZERVASYON" Type="Self.TBLREZERVASYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMUSTERI">
+              <PropertyRef Name="MUSTERIID" />
+            </Principal>
+            <Dependent Role="TBLREZERVASYON">
+              <PropertyRef Name="MUSTERIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLADISYON">
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLADISYON">
+              <PropertyRef Name="ADISYONID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="ADISYON" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLMASA">
+          <End Role="TBLMASA" Type="Self.TBLMASA" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMASA">
+              <PropertyRef Name="MASAID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="MASAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLURUN">
+          <End Role="TBLURUN" Type="Self.TBLURUN" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLURUN">
+              <PropertyRef Name="URUNID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="URUNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLURUN_TBLKATEGORI">
+          <End Role="TBLKATEGORI" Type="Self.TBLKATEGORI" Multiplicity="0..1" />
+          <End Role="TBLURUN" Type="Self.TBLURUN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLKATEGORI">
+              <PropertyRef Name="KATEGORIID" />
+            </Principal>
+            <Dependent Role="TBLURUN">
+              <PropertyRef Name="KATEGORIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DbRestorant25BModelStoreContainer">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLADISYON" EntityType="Self.TBLADISYON" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLHESAPODEME" EntityType="Self.TBLHESAPODEME" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLKATEGORI" EntityType="Self.TBLKATEGORI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLMASA" EntityType="Self.TBLMASA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLMUSTERI" EntityType="Self.TBLMUSTERI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLODEMETURU" EntityType="Self.TBLODEMETURU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLPERSONEL" EntityType="Self.TBLPERSONEL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLPERSONELHAREKETLERI" EntityType="Self.TBLPERSONELHAREKETLERI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLREZERVASYON" EntityType="Self.TBLREZERVASYON" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLSATIS" EntityType="Self.TBLSATIS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLSERVISTURU" EntityType="Self.TBLSERVISTURU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLURUN" EntityType="Self.TBLURUN" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_TBLADISYON_TBLMASA" Association="Self.FK_TBLADISYON_TBLMASA">
+            <End Role="TBLMASA" EntitySet="TBLMASA" />
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLADISYON_TBLPERSONEL" Association="Self.FK_TBLADISYON_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLADISYON_TBLSERVISTURU" Association="Self.FK_TBLADISYON_TBLSERVISTURU">
+            <End Role="TBLSERVISTURU" EntitySet="TBLSERVISTURU" />
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLHESAPODEME_TBLADISYON" Association="Self.FK_TBLHESAPODEME_TBLADISYON">
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+            <End Role="TBLHESAPODEME" EntitySet="TBLHESAPODEME" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLHESAPODEME_TBLMUSTERI" Association="Self.FK_TBLHESAPODEME_TBLMUSTERI">
+            <End Role="TBLMUSTERI" EntitySet="TBLMUSTERI" />
+            <End Role="TBLHESAPODEME" EntitySet="TBLHESAPODEME" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLHESAPODEME_TBLODEMETURU" Association="Self.FK_TBLHESAPODEME_TBLODEMETURU">
+            <End Role="TBLODEMETURU" EntitySet="TBLODEMETURU" />
+            <End Role="TBLHESAPODEME" EntitySet="TBLHESAPODEME" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLMASA_TBLSERVISTURU" Association="Self.FK_TBLMASA_TBLSERVISTURU">
+            <End Role="TBLSERVISTURU" EntitySet="TBLSERVISTURU" />
+            <End Role="TBLMASA" EntitySet="TBLMASA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLPERSONELHAREKETLERI_TBLPERSONEL" Association="Self.FK_TBLPERSONELHAREKETLERI_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLPERSONELHAREKETLERI" EntitySet="TBLPERSONELHAREKETLERI" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLREZERVASYON_TBLMASA" Association="Self.FK_TBLREZERVASYON_TBLMASA">
+            <End Role="TBLMASA" EntitySet="TBLMASA" />
+            <End Role="TBLREZERVASYON" EntitySet="TBLREZERVASYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLREZERVASYON_TBLMUSTERI" Association="Self.FK_TBLREZERVASYON_TBLMUSTERI">
+            <End Role="TBLMUSTERI" EntitySet="TBLMUSTERI" />
+            <End Role="TBLREZERVASYON" EntitySet="TBLREZERVASYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLADISYON" Association="Self.FK_TBLSATIS_TBLADISYON">
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLMASA" Association="Self.FK_TBLSATIS_TBLMASA">
+            <End Role="TBLMASA" EntitySet="TBLMASA" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLURUN" Association="Self.FK_TBLSATIS_TBLURUN">
+            <End Role="TBLURUN" EntitySet="TBLURUN" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLURUN_TBLKATEGORI" Association="Self.FK_TBLURUN_TBLKATEGORI">
+            <End Role="TBLKATEGORI" EntitySet="TBLKATEGORI" />
+            <End Role="TBLURUN" EntitySet="TBLURUN" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DbRestorant25BModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="TBLADISYON">
+          <Key>
+            <PropertyRef Name="ADISYONID" />
+          </Key>
+          <Property Name="ADISYONID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SERVISTURNO" Type="Int32" />
+          <Property Name="PERSONELID" Type="Int32" />
+          <Property Name="MASAID" Type="Int32" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLMASA" Relationship="Self.FK_TBLADISYON_TBLMASA" FromRole="TBLADISYON" ToRole="TBLMASA" />
+          <NavigationProperty Name="TBLPERSONEL" Relationship="Self.FK_TBLADISYON_TBLPERSONEL" FromRole="TBLADISYON" ToRole="TBLPERSONEL" />
+          <NavigationProperty Name="TBLSERVISTURU" Relationship="Self.FK_TBLADISYON_TBLSERVISTURU" FromRole="TBLADISYON" ToRole="TBLSERVISTURU" />
+          <NavigationProperty Name="TBLHESAPODEME" Relationship="Self.FK_TBLHESAPODEME_TBLADISYON" FromRole="TBLADISYON" ToRole="TBLHESAPODEME" />
+          <NavigationProperty Name="TBLSATIS" Relationship="DbRestorant25BModel.FK_TBLSATIS_TBLADISYON" FromRole="TBLADISYON" ToRole="TBLSATIS" />
+        </EntityType>
+        <EntityType Name="TBLHESAPODEME">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADISYONID" Type="Int32" />
+          <Property Name="ODEMETURID" Type="Int32" />
+          <Property Name="ARATOPLAM" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="KDVTUTAR" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="INDIRIM" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="TOPLAMTUTAR" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="MUSTERIID" Type="Int32" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLADISYON" Relationship="Self.FK_TBLHESAPODEME_TBLADISYON" FromRole="TBLHESAPODEME" ToRole="TBLADISYON" />
+          <NavigationProperty Name="TBLMUSTERI" Relationship="Self.FK_TBLHESAPODEME_TBLMUSTERI" FromRole="TBLHESAPODEME" ToRole="TBLMUSTERI" />
+          <NavigationProperty Name="TBLODEMETURU" Relationship="Self.FK_TBLHESAPODEME_TBLODEMETURU" FromRole="TBLHESAPODEME" ToRole="TBLODEMETURU" />
+        </EntityType>
+        <EntityType Name="TBLKATEGORI">
+          <Key>
+            <PropertyRef Name="KATEGORIID" />
+          </Key>
+          <Property Name="KATEGORIID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KATEGORIADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLURUN" Relationship="Self.FK_TBLURUN_TBLKATEGORI" FromRole="TBLKATEGORI" ToRole="TBLURUN" />
+        </EntityType>
+        <EntityType Name="TBLMASA">
+          <Key>
+            <PropertyRef Name="MASAID" />
+          </Key>
+          <Property Name="MASAID" Type="Int32" Nullable="false" />
+          <Property Name="KAPASITE" Type="Int16" />
+          <Property Name="SERVISTURU" Type="Int32" />
+          <Property Name="DURUM" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="ONAY" Type="Boolean" />
+          <NavigationProperty Name="TBLADISYON" Relationship="Self.FK_TBLADISYON_TBLMASA" FromRole="TBLMASA" ToRole="TBLADISYON" />
+          <NavigationProperty Name="TBLSERVISTURU" Relationship="Self.FK_TBLMASA_TBLSERVISTURU" FromRole="TBLMASA" ToRole="TBLSERVISTURU" />
+          <NavigationProperty Name="TBLREZERVASYON" Relationship="Self.FK_TBLREZERVASYON_TBLMASA" FromRole="TBLMASA" ToRole="TBLREZERVASYON" />
+          <NavigationProperty Name="TBLSATIS" Relationship="DbRestorant25BModel.FK_TBLSATIS_TBLMASA" FromRole="TBLMASA" ToRole="TBLSATIS" />
+        </EntityType>
+        <EntityType Name="TBLMUSTERI">
+          <Key>
+            <PropertyRef Name="MUSTERIID" />
+          </Key>
+          <Property Name="MUSTERIID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TEL" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="SIPARISSAYISI" Type="Int16" />
+          <Property Name="ADRES" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLHESAPODEME" Relationship="Self.FK_TBLHESAPODEME_TBLMUSTERI" FromRole="TBLMUSTERI" ToRole="TBLHESAPODEME" />
+          <NavigationProperty Name="TBLREZERVASYON" Relationship="Self.FK_TBLREZERVASYON_TBLMUSTERI" FromRole="TBLMUSTERI" ToRole="TBLREZERVASYON" />
+        </EntityType>
+        <EntityType Name="TBLODEMETURU">
+          <Key>
+            <PropertyRef Name="ODEMEID" />
+          </Key>
+          <Property Name="ODEMEID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ODEMETURU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLHESAPODEME" Relationship="Self.FK_TBLHESAPODEME_TBLODEMETURU" FromRole="TBLODEMETURU" ToRole="TBLHESAPODEME" />
+        </EntityType>
+        <EntityType Name="TBLPERSONEL">
+          <Key>
+            <PropertyRef Name="PERSONELID" />
+          </Key>
+          <Property Name="PERSONELID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GOREV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PAROLA" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="KULLANICIADI" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLADISYON" Relationship="Self.FK_TBLADISYON_TBLPERSONEL" FromRole="TBLPERSONEL" ToRole="TBLADISYON" />
+          <NavigationProperty Name="TBLPERSONELHAREKETLERI" Relationship="Self.FK_TBLPERSONELHAREKETLERI_TBLPERSONEL" FromRole="TBLPERSONEL" ToRole="TBLPERSONELHAREKETLERI" />
+        </EntityType>
+        <EntityType Name="TBLPERSONELHAREKETLERI">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PERSONEL" Type="Int32" />
+          <Property Name="ISLEM" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="TBLPERSONEL" Relationship="Self.FK_TBLPERSONELHAREKETLERI_TBLPERSONEL" FromRole="TBLPERSONELHAREKETLERI" ToRole="TBLPERSONEL" />
+        </EntityType>
+        <EntityType Name="TBLREZERVASYON">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MUSTERIID" Type="Int32" />
+          <Property Name="MASAID" Type="Int32" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="KISISAYISI" Type="Int16" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLMASA" Relationship="Self.FK_TBLREZERVASYON_TBLMASA" FromRole="TBLREZERVASYON" ToRole="TBLMASA" />
+          <NavigationProperty Name="TBLMUSTERI" Relationship="Self.FK_TBLREZERVASYON_TBLMUSTERI" FromRole="TBLREZERVASYON" ToRole="TBLMUSTERI" />
+        </EntityType>
+        <EntityType Name="TBLSERVISTURU">
+          <Key>
+            <PropertyRef Name="SERVISID" />
+          </Key>
+          <Property Name="SERVISID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SERVISTURU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLADISYON" Relationship="Self.FK_TBLADISYON_TBLSERVISTURU" FromRole="TBLSERVISTURU" ToRole="TBLADISYON" />
+          <NavigationProperty Name="TBLMASA" Relationship="Self.FK_TBLMASA_TBLSERVISTURU" FromRole="TBLSERVISTURU" ToRole="TBLMASA" />
+        </EntityType>
+        <EntityType Name="TBLURUN">
+          <Key>
+            <PropertyRef Name="URUNID" />
+          </Key>
+          <Property Name="URUNID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KATEGORIID" Type="Int32" />
+          <Property Name="URUNAD" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="FIYAT" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLKATEGORI" Relationship="Self.FK_TBLURUN_TBLKATEGORI" FromRole="TBLURUN" ToRole="TBLKATEGORI" />
+          <NavigationProperty Name="TBLSATIS" Relationship="DbRestorant25BModel.FK_TBLSATIS_TBLURUN" FromRole="TBLURUN" ToRole="TBLSATIS" />
+        </EntityType>
+        <Association Name="FK_TBLADISYON_TBLMASA">
+          <End Role="TBLMASA" Type="Self.TBLMASA" Multiplicity="0..1" />
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMASA">
+              <PropertyRef Name="MASAID" />
+            </Principal>
+            <Dependent Role="TBLADISYON">
+              <PropertyRef Name="MASAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLADISYON_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERSONELID" />
+            </Principal>
+            <Dependent Role="TBLADISYON">
+              <PropertyRef Name="PERSONELID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLADISYON_TBLSERVISTURU">
+          <End Role="TBLSERVISTURU" Type="Self.TBLSERVISTURU" Multiplicity="0..1" />
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLSERVISTURU">
+              <PropertyRef Name="SERVISID" />
+            </Principal>
+            <Dependent Role="TBLADISYON">
+              <PropertyRef Name="SERVISTURNO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLHESAPODEME_TBLADISYON">
+          <End Role="TBLADISYON" Type="Self.TBLADISYON" Multiplicity="0..1" />
+          <End Role="TBLHESAPODEME" Type="Self.TBLHESAPODEME" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLADISYON">
+              <PropertyRef Name="ADISYONID" />
+            </Principal>
+            <Dependent Role="TBLHESAPODEME">
+              <PropertyRef Name="ADISYONID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLHESAPODEME_TBLMUSTERI">
+          <End Role="TBLMUSTERI" Type="Self.TBLMUSTERI" Multiplicity="0..1" />
+          <End Role="TBLHESAPODEME" Type="Self.TBLHESAPODEME" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMUSTERI">
+              <PropertyRef Name="MUSTERIID" />
+            </Principal>
+            <Dependent Role="TBLHESAPODEME">
+              <PropertyRef Name="MUSTERIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLHESAPODEME_TBLODEMETURU">
+          <End Role="TBLODEMETURU" Type="Self.TBLODEMETURU" Multiplicity="0..1" />
+          <End Role="TBLHESAPODEME" Type="Self.TBLHESAPODEME" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLODEMETURU">
+              <PropertyRef Name="ODEMEID" />
+            </Principal>
+            <Dependent Role="TBLHESAPODEME">
+              <PropertyRef Name="ODEMETURID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLURUN_TBLKATEGORI">
+          <End Role="TBLKATEGORI" Type="Self.TBLKATEGORI" Multiplicity="0..1" />
+          <End Role="TBLURUN" Type="Self.TBLURUN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLKATEGORI">
+              <PropertyRef Name="KATEGORIID" />
+            </Principal>
+            <Dependent Role="TBLURUN">
+              <PropertyRef Name="KATEGORIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLMASA_TBLSERVISTURU">
+          <End Role="TBLSERVISTURU" Type="Self.TBLSERVISTURU" Multiplicity="0..1" />
+          <End Role="TBLMASA" Type="Self.TBLMASA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLSERVISTURU">
+              <PropertyRef Name="SERVISID" />
+            </Principal>
+            <Dependent Role="TBLMASA">
+              <PropertyRef Name="SERVISTURU" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLREZERVASYON_TBLMASA">
+          <End Role="TBLMASA" Type="Self.TBLMASA" Multiplicity="0..1" />
+          <End Role="TBLREZERVASYON" Type="Self.TBLREZERVASYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMASA">
+              <PropertyRef Name="MASAID" />
+            </Principal>
+            <Dependent Role="TBLREZERVASYON">
+              <PropertyRef Name="MASAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLREZERVASYON_TBLMUSTERI">
+          <End Role="TBLMUSTERI" Type="Self.TBLMUSTERI" Multiplicity="0..1" />
+          <End Role="TBLREZERVASYON" Type="Self.TBLREZERVASYON" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMUSTERI">
+              <PropertyRef Name="MUSTERIID" />
+            </Principal>
+            <Dependent Role="TBLREZERVASYON">
+              <PropertyRef Name="MUSTERIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLPERSONELHAREKETLERI_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLPERSONELHAREKETLERI" Type="Self.TBLPERSONELHAREKETLERI" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERSONELID" />
+            </Principal>
+            <Dependent Role="TBLPERSONELHAREKETLERI">
+              <PropertyRef Name="PERSONEL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DbRestorant25BEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="TBLADISYON" EntityType="Self.TBLADISYON" />
+          <EntitySet Name="TBLHESAPODEME" EntityType="Self.TBLHESAPODEME" />
+          <EntitySet Name="TBLKATEGORI" EntityType="Self.TBLKATEGORI" />
+          <EntitySet Name="TBLMASA" EntityType="Self.TBLMASA" />
+          <EntitySet Name="TBLMUSTERI" EntityType="Self.TBLMUSTERI" />
+          <EntitySet Name="TBLODEMETURU" EntityType="Self.TBLODEMETURU" />
+          <EntitySet Name="TBLPERSONEL" EntityType="Self.TBLPERSONEL" />
+          <EntitySet Name="TBLPERSONELHAREKETLERI" EntityType="Self.TBLPERSONELHAREKETLERI" />
+          <EntitySet Name="TBLREZERVASYON" EntityType="Self.TBLREZERVASYON" />
+          <EntitySet Name="TBLSERVISTURU" EntityType="Self.TBLSERVISTURU" />
+          <EntitySet Name="TBLURUN" EntityType="Self.TBLURUN" />
+          <AssociationSet Name="FK_TBLADISYON_TBLMASA" Association="Self.FK_TBLADISYON_TBLMASA">
+            <End Role="TBLMASA" EntitySet="TBLMASA" />
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLADISYON_TBLPERSONEL" Association="Self.FK_TBLADISYON_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLADISYON_TBLSERVISTURU" Association="Self.FK_TBLADISYON_TBLSERVISTURU">
+            <End Role="TBLSERVISTURU" EntitySet="TBLSERVISTURU" />
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLHESAPODEME_TBLADISYON" Association="Self.FK_TBLHESAPODEME_TBLADISYON">
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+            <End Role="TBLHESAPODEME" EntitySet="TBLHESAPODEME" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLHESAPODEME_TBLMUSTERI" Association="Self.FK_TBLHESAPODEME_TBLMUSTERI">
+            <End Role="TBLMUSTERI" EntitySet="TBLMUSTERI" />
+            <End Role="TBLHESAPODEME" EntitySet="TBLHESAPODEME" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLHESAPODEME_TBLODEMETURU" Association="Self.FK_TBLHESAPODEME_TBLODEMETURU">
+            <End Role="TBLODEMETURU" EntitySet="TBLODEMETURU" />
+            <End Role="TBLHESAPODEME" EntitySet="TBLHESAPODEME" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLURUN_TBLKATEGORI" Association="Self.FK_TBLURUN_TBLKATEGORI">
+            <End Role="TBLKATEGORI" EntitySet="TBLKATEGORI" />
+            <End Role="TBLURUN" EntitySet="TBLURUN" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLMASA_TBLSERVISTURU" Association="Self.FK_TBLMASA_TBLSERVISTURU">
+            <End Role="TBLSERVISTURU" EntitySet="TBLSERVISTURU" />
+            <End Role="TBLMASA" EntitySet="TBLMASA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLREZERVASYON_TBLMASA" Association="Self.FK_TBLREZERVASYON_TBLMASA">
+            <End Role="TBLMASA" EntitySet="TBLMASA" />
+            <End Role="TBLREZERVASYON" EntitySet="TBLREZERVASYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLREZERVASYON_TBLMUSTERI" Association="Self.FK_TBLREZERVASYON_TBLMUSTERI">
+            <End Role="TBLMUSTERI" EntitySet="TBLMUSTERI" />
+            <End Role="TBLREZERVASYON" EntitySet="TBLREZERVASYON" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLPERSONELHAREKETLERI_TBLPERSONEL" Association="Self.FK_TBLPERSONELHAREKETLERI_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLPERSONELHAREKETLERI" EntitySet="TBLPERSONELHAREKETLERI" />
+          </AssociationSet>
+          <EntitySet Name="TBLSATIS" EntityType="DbRestorant25BModel.TBLSATIS" />
+          <AssociationSet Name="FK_TBLSATIS_TBLADISYON" Association="DbRestorant25BModel.FK_TBLSATIS_TBLADISYON">
+            <End Role="TBLADISYON" EntitySet="TBLADISYON" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLMASA" Association="DbRestorant25BModel.FK_TBLSATIS_TBLMASA">
+            <End Role="TBLMASA" EntitySet="TBLMASA" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLURUN" Association="DbRestorant25BModel.FK_TBLSATIS_TBLURUN">
+            <End Role="TBLURUN" EntitySet="TBLURUN" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="TBLSATIS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADISYON" Type="Int32" />
+          <Property Name="URUNID" Type="Int32" />
+          <Property Name="MASAID" Type="Int32" />
+          <Property Name="ADET" Type="Int32" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLADISYON" Relationship="DbRestorant25BModel.FK_TBLSATIS_TBLADISYON" FromRole="TBLSATIS" ToRole="TBLADISYON" />
+          <NavigationProperty Name="TBLMASA" Relationship="DbRestorant25BModel.FK_TBLSATIS_TBLMASA" FromRole="TBLSATIS" ToRole="TBLMASA" />
+          <NavigationProperty Name="TBLURUN" Relationship="DbRestorant25BModel.FK_TBLSATIS_TBLURUN" FromRole="TBLSATIS" ToRole="TBLURUN" />
+        </EntityType>
+        <Association Name="FK_TBLSATIS_TBLADISYON">
+          <End Type="DbRestorant25BModel.TBLADISYON" Role="TBLADISYON" Multiplicity="0..1" />
+          <End Type="DbRestorant25BModel.TBLSATIS" Role="TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLADISYON">
+              <PropertyRef Name="ADISYONID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="ADISYON" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLMASA">
+          <End Type="DbRestorant25BModel.TBLMASA" Role="TBLMASA" Multiplicity="0..1" />
+          <End Type="DbRestorant25BModel.TBLSATIS" Role="TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMASA">
+              <PropertyRef Name="MASAID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="MASAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLURUN">
+          <End Type="DbRestorant25BModel.TBLURUN" Role="TBLURUN" Multiplicity="0..1" />
+          <End Type="DbRestorant25BModel.TBLSATIS" Role="TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLURUN">
+              <PropertyRef Name="URUNID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="URUNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DbRestorant25BModelStoreContainer" CdmEntityContainer="DbRestorant25BEntities">
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLADISYON">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLADISYON">
+              <MappingFragment StoreEntitySet="TBLADISYON">
+                <ScalarProperty Name="ADISYONID" ColumnName="ADISYONID" />
+                <ScalarProperty Name="SERVISTURNO" ColumnName="SERVISTURNO" />
+                <ScalarProperty Name="PERSONELID" ColumnName="PERSONELID" />
+                <ScalarProperty Name="MASAID" ColumnName="MASAID" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLHESAPODEME">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLHESAPODEME">
+              <MappingFragment StoreEntitySet="TBLHESAPODEME">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ADISYONID" ColumnName="ADISYONID" />
+                <ScalarProperty Name="ODEMETURID" ColumnName="ODEMETURID" />
+                <ScalarProperty Name="ARATOPLAM" ColumnName="ARATOPLAM" />
+                <ScalarProperty Name="KDVTUTAR" ColumnName="KDVTUTAR" />
+                <ScalarProperty Name="INDIRIM" ColumnName="INDIRIM" />
+                <ScalarProperty Name="TOPLAMTUTAR" ColumnName="TOPLAMTUTAR" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="MUSTERIID" ColumnName="MUSTERIID" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLKATEGORI">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLKATEGORI">
+              <MappingFragment StoreEntitySet="TBLKATEGORI">
+                <ScalarProperty Name="KATEGORIID" ColumnName="KATEGORIID" />
+                <ScalarProperty Name="KATEGORIADI" ColumnName="KATEGORIADI" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLMASA">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLMASA">
+              <MappingFragment StoreEntitySet="TBLMASA">
+                <ScalarProperty Name="MASAID" ColumnName="MASAID" />
+                <ScalarProperty Name="KAPASITE" ColumnName="KAPASITE" />
+                <ScalarProperty Name="SERVISTURU" ColumnName="SERVISTURU" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="ONAY" ColumnName="ONAY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLMUSTERI">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLMUSTERI">
+              <MappingFragment StoreEntitySet="TBLMUSTERI">
+                <ScalarProperty Name="MUSTERIID" ColumnName="MUSTERIID" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="TEL" ColumnName="TEL" />
+                <ScalarProperty Name="SIPARISSAYISI" ColumnName="SIPARISSAYISI" />
+                <ScalarProperty Name="ADRES" ColumnName="ADRES" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLODEMETURU">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLODEMETURU">
+              <MappingFragment StoreEntitySet="TBLODEMETURU">
+                <ScalarProperty Name="ODEMEID" ColumnName="ODEMEID" />
+                <ScalarProperty Name="ODEMETURU" ColumnName="ODEMETURU" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLPERSONEL">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLPERSONEL">
+              <MappingFragment StoreEntitySet="TBLPERSONEL">
+                <ScalarProperty Name="PERSONELID" ColumnName="PERSONELID" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="GOREV" ColumnName="GOREV" />
+                <ScalarProperty Name="PAROLA" ColumnName="PAROLA" />
+                <ScalarProperty Name="KULLANICIADI" ColumnName="KULLANICIADI" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLPERSONELHAREKETLERI">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLPERSONELHAREKETLERI">
+              <MappingFragment StoreEntitySet="TBLPERSONELHAREKETLERI">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="PERSONEL" ColumnName="PERSONEL" />
+                <ScalarProperty Name="ISLEM" ColumnName="ISLEM" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLREZERVASYON">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLREZERVASYON">
+              <MappingFragment StoreEntitySet="TBLREZERVASYON">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MUSTERIID" ColumnName="MUSTERIID" />
+                <ScalarProperty Name="MASAID" ColumnName="MASAID" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="KISISAYISI" ColumnName="KISISAYISI" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLSERVISTURU">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLSERVISTURU">
+              <MappingFragment StoreEntitySet="TBLSERVISTURU">
+                <ScalarProperty Name="SERVISID" ColumnName="SERVISID" />
+                <ScalarProperty Name="SERVISTURU" ColumnName="SERVISTURU" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLURUN">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLURUN">
+              <MappingFragment StoreEntitySet="TBLURUN">
+                <ScalarProperty Name="URUNID" ColumnName="URUNID" />
+                <ScalarProperty Name="KATEGORIID" ColumnName="KATEGORIID" />
+                <ScalarProperty Name="URUNAD" ColumnName="URUNAD" />
+                <ScalarProperty Name="FIYAT" ColumnName="FIYAT" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLSATIS">
+            <EntityTypeMapping TypeName="DbRestorant25BModel.TBLSATIS">
+              <MappingFragment StoreEntitySet="TBLSATIS">
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="ADET" ColumnName="ADET" />
+                <ScalarProperty Name="MASAID" ColumnName="MASAID" />
+                <ScalarProperty Name="URUNID" ColumnName="URUNID" />
+                <ScalarProperty Name="ADISYON" ColumnName="ADISYON" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

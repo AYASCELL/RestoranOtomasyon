@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b19447a6219840e0963244dd361818a6" Name="Diagram1">
+        <EntityTypeShape EntityType="DbRestorant25BModel.sysdiagrams" Width="1.5" PointX="9.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLADISYON" Width="1.5" PointX="5.25" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLHESAPODEME" Width="1.5" PointX="7.5" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLKATEGORI" Width="1.5" PointX="7.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLMASA" Width="1.5" PointX="3" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLMUSTERI" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLODEMETURU" Width="1.5" PointX="5.25" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLPERSONEL" Width="1.5" PointX="3" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLPERSONELHAREKETLERI" Width="1.5" PointX="5.25" PointY="16.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLREZERVASYON" Width="1.5" PointX="5.25" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLSERVISTURU" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLURUN" Width="1.5" PointX="10" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLADISYON_TBLMASA" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLADISYON_TBLPERSONEL" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLADISYON_TBLSERVISTURU" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLHESAPODEME_TBLADISYON" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLHESAPODEME_TBLMUSTERI" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLHESAPODEME_TBLODEMETURU" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLURUN_TBLKATEGORI" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLMASA_TBLSERVISTURU" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLREZERVASYON_TBLMASA" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLREZERVASYON_TBLMUSTERI" ManuallyRouted="false" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLPERSONELHAREKETLERI_TBLPERSONEL" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="DbRestorant25BModel.TBLSATIS" Width="1.5" PointX="12.25" PointY="4.125" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLSATIS_TBLADISYON" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLSATIS_TBLMASA" />
+        <AssociationConnector Association="DbRestorant25BModel.FK_TBLSATIS_TBLURUN" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
