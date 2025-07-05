@@ -25,7 +25,7 @@ namespace RestorantOtomasyon25B
         }
 
         Button[] masa = new Button[100];
-        void masagoster()
+        void masagoster() // masa göster
         {
             flowLayoutPanel1.Controls.Clear();
 
