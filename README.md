@@ -8,11 +8,11 @@ Bu proje, restoranların sipariş yönetimi, masa takibi, menü yönetimi ve öd
 
 
 
-Sipariş Yönetimi: Müşteri siparişlerini hızlıca kaydetme, güncelleme ve takip etme.
+Sipariş Yönetimi: Müşteri siparişlerini kaydetme, güncelleme ve takip etme.
 
 
 
-Masa Takibi: Masaların durumunu (boş, dolu, rezervasyon) gerçek zamanlı izleme.
+Masa Takibi: Masaların durumunu (boş, dolu, rezervasyon) izleme.
 
 
 
