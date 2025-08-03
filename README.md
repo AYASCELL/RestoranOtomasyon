@@ -35,9 +35,6 @@ Backend: C#
 
 
 
-Frontend: HTML, CSS, JavaScript (React veya Vue.js)
-
-
 
 Veritabanı: MS SQL
 
