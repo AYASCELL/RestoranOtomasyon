@@ -38,3 +38,8 @@ Backend: C#
 
 Veritabanı: MS SQL
 
+
+
+
+Editör: Visual Studio 2022
+
